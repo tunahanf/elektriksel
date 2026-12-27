@@ -1,0 +1,31 @@
+import { SKTT_FACTOR, type SubscriberType } from '@/config/tariff'
+import { formatUnitPrice } from '@/lib/format'
+import { MARKET } from '@/lib/pricing'
+
+const LIMIT_SOURCE_URL = 'https://www.epdk.gov.tr/Detay/Icerik/16-38/son-kaynak-tedarik-tarifesi-sktt-sikca-sorulan-'
+const dateFormat = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
+
+export function DecisionExplanation({ subscriberType }: { subscriberType: SubscriberType }) {
+  return (
+    <details className="rounded-xl border bg-card px-4 py-3 text-sm">
+      <summary className="cursor-pointer font-medium">Bu Karar Nasıl Verildi?</summary>
+      <div className="mt-3 grid gap-2 leading-relaxed text-muted-foreground">
+        <p>
+          Önce yıllık tüketiminizi resmi limitle karşılaştırdık. Limitler 1 Ocak 2027'den itibaren geçerli. 2026 tüketiminiz de 2027 tarifenizi belirlediği için şimdiden bu limitleri kullanıyoruz.
+        </p>
+        <p>
+          Geçiş eşiği için son 12 tamamlanmış ayın ortalama toptan fiyatına ({formatUnitPrice(MARKET.ptfAnnualAvgTlMwh / 1000)}) aynı ayların ortalama yenilenebilir enerji destek maliyetini ({formatUnitPrice(MARKET.supportAnnualAvgTlMwh / 1000)}) ekleyip {SKTT_FACTOR[subscriberType].toLocaleString('tr-TR', { maximumFractionDigits: 4 })} katsayısıyla çarptık. Katsayı 2027 için de geçerli. Piyasa fiyatları değiştikçe eşik de değişir, bu yüzden yaklaşık bir değerdir.
+        </p>
+        <p>
+          Limit, ocaktan aralığa bir takvim yılının tüketimine göre uygulanır. Girdiğiniz son 12 ayın toplamı bundan farklı olabilir. Kesin durumunuzu dağıtım şirketinizden öğrenebilirsiniz.
+        </p>
+        <p>
+          Piyasa verisi {dateFormat.format(new Date(MARKET.fetchedAt))} tarihli.{' '}
+          <a href={LIMIT_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4">
+            Enerji Piyasası Düzenleme Kurumu açıklaması<span className="sr-only"> (yeni sekmede açılır)</span>
+          </a>
+        </p>
+      </div>
+    </details>
+  )
+}

@@ -1,0 +1,80 @@
+{
+  "source": "EPİAŞ Şeffaflık Platformu",
+  "fetchedAt": "2026-12-26T12:19:29.508Z",
+  "ptfAnnualAvgTlMwh": 2207.67,
+  "supportAnnualAvgTlMwh": 596.46,
+  "monthly": [
+    {
+      "month": "2025-12",
+      "ptfTlMwh": 2973.04,
+      "supportTlMwh": 172.68,
+      "hours": 744
+    },
+    {
+      "month": "2026-01",
+      "ptfTlMwh": 2894.92,
+      "supportTlMwh": 162.79,
+      "hours": 744
+    },
+    {
+      "month": "2026-02",
+      "ptfTlMwh": 2078.19,
+      "supportTlMwh": 479.95,
+      "hours": 672
+    },
+    {
+      "month": "2026-03",
+      "ptfTlMwh": 1620.32,
+      "supportTlMwh": 748.94,
+      "hours": 744
+    },
+    {
+      "month": "2026-04",
+      "ptfTlMwh": 921.06,
+      "supportTlMwh": 1040.09,
+      "hours": 720
+    },
+    {
+      "month": "2026-05",
+      "ptfTlMwh": 590.9,
+      "supportTlMwh": 1318.16,
+      "hours": 744
+    },
+    {
+      "month": "2026-06",
+      "ptfTlMwh": 1240.16,
+      "supportTlMwh": 1089.76,
+      "hours": 720
+    },
+    {
+      "month": "2026-07",
+      "ptfTlMwh": 2699.61,
+      "supportTlMwh": 490.65,
+      "hours": 744
+    },
+    {
+      "month": "2026-08",
+      "ptfTlMwh": 2907.81,
+      "supportTlMwh": 397.91,
+      "hours": 744
+    },
+    {
+      "month": "2026-09",
+      "ptfTlMwh": 2742.43,
+      "supportTlMwh": 446.72,
+      "hours": 720
+    },
+    {
+      "month": "2026-10",
+      "ptfTlMwh": 2925.47,
+      "supportTlMwh": 430.43,
+      "hours": 744
+    },
+    {
+      "month": "2026-11",
+      "ptfTlMwh": 2850.88,
+      "supportTlMwh": 386.82,
+      "hours": 720
+    }
+  ]
+}
