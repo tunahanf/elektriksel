@@ -18,11 +18,12 @@
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
     }
-    --animate-line-shadow: line-shadow 15s linear infinite;
+    --animate-line-shadow: line-shadow 2s linear infinite;
 
     @keyframes line-shadow {
         0% { background-position: 0 0; }
-        100% { background-position: 100% -100%; }
+        /* Tam bir desen karesi (bg-size 0.06em) kayar: hız yazı genişliğinden bağımsız, döngü dikişsiz. */
+        100% { background-position: 0.06em -0.06em; }
     }
     @keyframes marquee {
         from { transform: translateX(0); }
