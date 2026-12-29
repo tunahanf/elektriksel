@@ -70,7 +70,7 @@ export function parseUsageCsv(text: string): UsageRow[] {
     .filter((line) => line.length > 0)
     .map(parseRow)
     .filter((row): row is UsageRow => row !== null)
-    .map((row, i) => (row.label ? row : { ...row, label: `${i + 1}. ay` }))
+    .map((row, i) => (row.label ? row : { ...row, label: `${i + 1}. Ay` }))
 
   return rows.slice(-MONTHS_IN_YEAR)
 }

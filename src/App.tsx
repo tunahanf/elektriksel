@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { MotionConfig } from 'motion/react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Toaster } from '@/components/ui/sonner'
 import type { SubscriberType } from '@/config/tariff'
@@ -7,10 +6,10 @@ import { readPrefill } from '@/lib/route'
 import { analyzeSource, sourceRows, type UsageSource } from '@/lib/usageSource'
 import { ProfileFields } from '@/components/app/ProfileFields'
 import { QuoteStep } from '@/components/app/QuoteStep'
-import { SiteHeader } from '@/components/app/SiteHeader'
 import { StepSection } from '@/components/app/StepSection'
 import { UsageAnalysisView } from '@/components/app/UsageAnalysisView'
 import { UsageInput } from '@/components/app/UsageInput'
+import { useStepProgress } from '@/components/app/useStepProgress'
 
 export default function App() {
   /** Tanıtım sayfasında yazılan tüketim, tekrar sorulmadan buraya gelir. */
@@ -21,19 +20,19 @@ export default function App() {
 
   const rows = sourceRows(source)
   const analysis = useMemo(() => analyzeSource(source, subscriberType), [source, subscriberType])
+  const step = useStepProgress({ province, subscriberType, source })
 
   return (
-    <MotionConfig reducedMotion="user">
-      <SiteHeader />
-      <main className="mx-auto grid max-w-5xl gap-14 px-5 py-10">
+    <>
+      <main className="mx-auto grid max-w-5xl gap-14 overflow-x-clip px-5 pt-28 pb-10">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Tedarikçimi <span className="font-serif text-[1.15em] font-normal italic">Değiştirmeli Miyim?</span>
+            Tedarikçimi Değiştirmeli Miyim?
           </h1>
           <p className="mt-3 max-w-prose text-muted-foreground">Yıllık tüketiminizi yazın, size en uygun yolu gerekçesiyle söyleyelim.</p>
         </div>
 
-        <StepSection id="basla" step={1} title="Tüketim Bilgileriniz">
+        <StepSection id="basla" step={1} current={step} title="Tüketim Bilgileriniz">
           <Card>
             <CardContent className="grid gap-6 pt-1">
               <ProfileFields
@@ -47,7 +46,7 @@ export default function App() {
           </Card>
         </StepSection>
 
-        <StepSection id="degistirmeli-miyim" step={2} title="Değiştirmeli Miyim?" disabled={!analysis}>
+        <StepSection id="degistirmeli-miyim" step={2} current={step} title="Değiştirmeli Miyim?" disabled={!analysis}>
           {analysis ? (
             <UsageAnalysisView rows={rows} analysis={analysis} subscriberType={subscriberType} />
           ) : (
@@ -55,7 +54,7 @@ export default function App() {
           )}
         </StepSection>
 
-        <StepSection id="teklif" step={3} title="Teklif Alın" disabled={!analysis}>
+        <StepSection id="teklif" step={3} current={step} title="Teklif Alın" disabled={!analysis} isLast>
           {analysis && <QuoteStep province={province} subscriberType={subscriberType} analysis={analysis} rows={rows} />}
         </StepSection>
       </main>
@@ -65,6 +64,6 @@ export default function App() {
         </p>
       </footer>
       <Toaster position="top-center" />
-    </MotionConfig>
+    </>
   )
 }

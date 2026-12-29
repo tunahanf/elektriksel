@@ -41,13 +41,13 @@ const scenario = (
 
 /** "Örnek veriyle dene" senaryoları: her abone tipi için limit altı, limite yakın ve limit aşan birer örnek. */
 export const SCENARIOS: readonly Scenario[] = [
-  scenario('home-small', 'Tek kişilik daire', 'mesken', 'safe', 1_800, PROFILES.home),
-  scenario('home-family', 'Klimalı aile evi', 'mesken', 'warning', 2_700, PROFILES.home),
-  scenario('home-large', 'Kalabalık müstakil ev', 'mesken', 'over', 5_500, PROFILES.home),
-  scenario('shop-small', 'Mahalle bakkalı', 'ticarethane', 'safe', 9_000, PROFILES.shop),
-  scenario('shop-cafe', 'Küçük kafe', 'ticarethane', 'warning', 13_500, PROFILES.shop),
+  scenario('home-small', 'Tek Kişilik Daire', 'mesken', 'safe', 1_800, PROFILES.home),
+  scenario('home-family', 'Klimalı Aile Evi', 'mesken', 'warning', 2_700, PROFILES.home),
+  scenario('home-large', 'Kalabalık Müstakil Ev', 'mesken', 'over', 5_500, PROFILES.home),
+  scenario('shop-small', 'Mahalle Bakkalı', 'ticarethane', 'safe', 9_000, PROFILES.shop),
+  scenario('shop-cafe', 'Küçük Kafe', 'ticarethane', 'warning', 13_500, PROFILES.shop),
   scenario('shop-market', 'Süpermarket', 'ticarethane', 'over', 90_000, PROFILES.shop),
-  scenario('factory-workshop', 'Küçük atölye', 'sanayi', 'safe', 8_000, PROFILES.factory),
+  scenario('factory-workshop', 'Küçük Atölye', 'sanayi', 'safe', 8_000, PROFILES.factory),
   scenario('factory-carpentry', 'Marangozhane', 'sanayi', 'warning', 13_800, PROFILES.factory),
-  scenario('factory-mid', 'Orta ölçekli fabrika', 'sanayi', 'over', 240_000, PROFILES.factory),
+  scenario('factory-mid', 'Orta Ölçekli Fabrika', 'sanayi', 'over', 240_000, PROFILES.factory),
 ]

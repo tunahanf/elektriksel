@@ -88,7 +88,7 @@ export function buildQuoteEmail(input: QuoteEmailInput): EmailDraft {
     },
     ...(rows.length > 0 ? [monthlyTable(rows)] : []),
     text('Teklifinizde birim fiyatı (TL/kWh), sözleşme süresini, varsa tüketim taahhüdünü ve erken fesih koşullarını belirtmenizi rica ederim.'),
-    ...(contact.note ? [text(`Ek not: ${contact.note}`)] : []),
+    ...(contact.note ? [text(`Ek Not: ${contact.note}`)] : []),
     text(`Telefon: ${formatPhone(contact.phone)}\nE-posta: ${contact.email}`),
     text(`Saygılarımla,\n${contact.fullName}`),
   ]

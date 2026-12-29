@@ -8,9 +8,9 @@ import type { UsageStatus } from '@/lib/usage'
 import { cn } from '@/lib/utils'
 
 const STATUS: Record<UsageStatus, { text: string; dot: string }> = {
-  safe: { text: 'Limitin altında', dot: 'bg-saving' },
-  warning: { text: 'Limite yakın', dot: 'bg-energy' },
-  over: { text: 'Limiti aşıyor', dot: 'bg-chart-4' },
+  safe: { text: 'Limitin Altında', dot: 'bg-saving' },
+  warning: { text: 'Limite Yakın', dot: 'bg-energy' },
+  over: { text: 'Limiti Aşıyor', dot: 'bg-chart-4' },
 }
 
 const TYPES = Object.keys(SUBSCRIBER_LABELS) as SubscriberType[]

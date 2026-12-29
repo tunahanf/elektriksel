@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculatorHref, pageFor, readPrefill } from './route'
+import { calculatorHref, inAppTarget, pageFor, readPrefill } from './route'
 
 describe('pageFor', () => {
   it.each([
@@ -34,4 +34,25 @@ describe('readPrefill', () => {
       expect(readPrefill(hash)).toBeNull()
     },
   )
+})
+
+describe('inAppTarget', () => {
+  const click = { button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: false }
+  const link = (href: string, target = '') => ({ href, target, download: '' })
+
+  it.each(['/', '/hesapla', '/hesapla#tur=mesken&tuketim=3400'])('sayfa bağlantısını yakalar: %s', (href) => {
+    expect(inAppTarget(click, link(href))).toBe(href)
+  })
+
+  it.each(['#teklif', 'https://www.epdk.gov.tr/', '//baska.site/', 'mailto:?subject=a', '/belge.pdf', ''])('başka bağlantıyı tarayıcıya bırakır: "%s"', (href) => {
+    expect(inAppTarget(click, link(href))).toBeNull()
+  })
+
+  it.each([{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }, { defaultPrevented: true }])('yeni sekme gibi özel tıklamaları tarayıcıya bırakır: %o', (extra) => {
+    expect(inAppTarget({ ...click, ...extra }, link('/hesapla'))).toBeNull()
+  })
+
+  it('yeni sekmede açılan bağlantıyı tarayıcıya bırakır', () => {
+    expect(inAppTarget(click, link('/hesapla', '_blank'))).toBeNull()
+  })
 })

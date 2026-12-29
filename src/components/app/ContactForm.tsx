@@ -73,7 +73,7 @@ export function ContactForm({ disabled, submitLabel, onSubmit }: ContactFormProp
       </div>
       <div className="grid gap-2">
         <Label htmlFor="note">Not <span className="font-normal text-muted-foreground">(İsteğe Bağlı)</span></Label>
-        <Textarea id="note" rows={2} value={values.note} onChange={(e) => set('note', e.target.value)} placeholder="Örn. sabah aranmak isterim" />
+        <Textarea id="note" rows={2} value={values.note} onChange={(e) => set('note', e.target.value)} placeholder="Örneğin, sabah aranmak isterim" />
         {errors.note && <p className="text-xs text-destructive">{errors.note}</p>}
       </div>
       <div className="grid gap-1">

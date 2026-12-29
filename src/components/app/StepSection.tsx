@@ -1,28 +1,27 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { StepRail } from './StepRail'
+import type { Step } from './useStepProgress'
 
 interface StepSectionProps {
-  id?: string
-  step: number
+  id: string
+  step: Step
+  /** Kullanıcının geldiği adım. */
+  current: Step
   title: string
-  description?: string
   disabled?: boolean
+  isLast?: boolean
   children: ReactNode
 }
 
-export function StepSection({ id, step, title, description, disabled, children }: StepSectionProps) {
+export function StepSection({ id, step, current, title, disabled = false, isLast = false, children }: StepSectionProps) {
   return (
-    <section id={id} className={cn('scroll-mt-20 transition-opacity', disabled && 'pointer-events-none opacity-45')} aria-disabled={disabled}>
-      <div className="mb-4 flex items-center gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums">
-          {step}
-        </span>
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
-          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
-        </div>
+    <section id={id} className={cn('relative scroll-mt-24 md:pl-14', disabled && 'pointer-events-none')} aria-disabled={disabled}>
+      <StepRail step={step} current={current} isLast={isLast} />
+      <div className={cn('transition-opacity', disabled && 'opacity-45')}>
+        <h2 className="mb-4 flex min-h-8 items-center pl-11 text-xl font-semibold tracking-tight md:pl-0">{title}</h2>
+        {children}
       </div>
-      {children}
     </section>
   )
 }

@@ -30,7 +30,7 @@ export function QuoteStep({ province, subscriberType, analysis, rows }: QuoteSte
             : `Tedarikçi seçebilmek için yıllık tüketiminizin ${formatKwh(FREE_CONSUMER_LIMIT_KWH)} sınırını aşması gerekiyor. Tüketiminizin artmasını bekliyorsanız yine de teklif isteyebilirsiniz.`}
         </p>
         <Button variant="outline" size="lg" className="h-10 px-4 text-foreground" onClick={() => setOpenedAnyway(true)}>
-          Yine De Teklif E-postası Hazırla
+          Yine de Teklif E-postası Hazırla
         </Button>
       </div>
     )
@@ -44,5 +44,10 @@ export function QuoteStep({ province, subscriberType, analysis, rows }: QuoteSte
     )
   }
 
-  return <QuoteRequestPanel key={province} province={province} region={region} subscriberType={subscriberType} analysis={analysis} rows={rows} />
+  return (
+    // Üst çubuk bu işarete bakar: form açılınca bütün adımlar tam boydadır.
+    <div data-steps-open>
+      <QuoteRequestPanel key={province} province={province} region={region} subscriberType={subscriberType} analysis={analysis} rows={rows} />
+    </div>
+  )
 }

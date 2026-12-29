@@ -27,7 +27,7 @@ export function DecisionExplanation({ subscriberType }: { subscriberType: Subscr
         <p>
           Piyasa verisi {dateFormat.format(new Date(MARKET.fetchedAt))} tarihli.{' '}
           <a href={LIMIT_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4">
-            Enerji Piyasası Düzenleme Kurumu açıklaması<span className="sr-only"> (yeni sekmede açılır)</span>
+            Enerji Piyasası Düzenleme Kurumu Açıklaması<span className="sr-only"> (yeni sekmede açılır)</span>
           </a>
         </p>
         </AccordionContent>

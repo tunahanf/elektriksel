@@ -67,9 +67,9 @@ export function SupplierPicker({ nearby, others, selected, onChange }: SupplierP
   return (
     <div className="grid gap-3">
       <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">{selected.length} tedarikçi seçili</span>
-        <button type="button" className="font-medium text-primary underline-offset-4 hover:underline" onClick={toggleVisible}>
-          {allVisibleSelected ? 'Seçimi temizle' : 'Tümünü seç'}
+        <span className="text-muted-foreground">{selected.length} Tedarikçi Seçili</span>
+        <button type="button" className="-my-2 rounded-md py-2 font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50" onClick={toggleVisible}>
+          {allVisibleSelected ? 'Seçimi Temizle' : 'Tümünü Seç'}
         </button>
       </div>
 
@@ -84,7 +84,7 @@ export function SupplierPicker({ nearby, others, selected, onChange }: SupplierP
             className="flex items-center gap-1.5 justify-self-start rounded-md py-1 text-sm font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <ChevronDown className={cn('size-4 transition-transform', showOthers && 'rotate-180')} />
-            Diğer illerdeki şirketler ({others.length})
+            Diğer İllerdeki Şirketler ({others.length})
           </button>
           {showOthers && (
             <>

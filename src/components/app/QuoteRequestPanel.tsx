@@ -83,7 +83,7 @@ export function QuoteRequestPanel({ province, region, subscriberType, analysis, 
 
         <ContactForm
           disabled={selected.length === 0}
-          submitLabel={selected.length > 0 ? 'Teklif E-postası Hazırla' : 'En az bir tedarikçi seçin'}
+          submitLabel={selected.length > 0 ? 'Teklif E-postası Hazırla' : 'En Az Bir Tedarikçi Seçin'}
           onSubmit={submit}
         />
 

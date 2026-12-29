@@ -32,7 +32,7 @@ export function ProvinceCombobox({ id, value, onValueChange }: ProvinceComboboxP
           className="h-10 w-full rounded-lg border border-input bg-transparent pr-9 pl-2.5 text-sm transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         />
         <Combobox.Trigger
-          aria-label="İl listesini aç"
+          aria-label="İl Listesini Aç"
           className="absolute inset-y-0 right-0 grid w-9 place-items-center rounded-r-lg text-muted-foreground outline-none hover:text-foreground"
         >
           <ChevronDownIcon className="size-4" />

@@ -35,12 +35,12 @@ describe('buildQuoteEmail', () => {
     expect(body).toContain('Telefon: 0532 123 45 67')
     expect(body).toContain('E-posta: ayse@example.com')
     expect(body.trimEnd()).toMatch(/Saygılarımla,\nAyşe Yılmaz$/)
-    expect(body).not.toContain('Ek not')
+    expect(body).not.toContain('Ek Not')
   })
 
   it('not varsa ekler', () => {
     const r = buildQuoteEmail({ ...base, contact: { ...base.contact, note: 'Sabah aranmak isterim.' } })
-    expect(r.body).toContain('Ek not: Sabah aranmak isterim.')
+    expect(r.body).toContain('Ek Not: Sabah aranmak isterim.')
   })
 
   it('eksik veride yıllığa tamamlandığını belirtir', () => {

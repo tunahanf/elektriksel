@@ -148,7 +148,7 @@ export function UsageInput({ initialAnnualKwh, onChange, onSubscriberTypeChange 
           )}
         >
           {fileName ? <FileSpreadsheet className="size-6 text-saving" /> : <Upload className="size-6 text-muted-foreground" />}
-          <span className="text-sm font-medium">{fileName ?? 'CSV dosyasını sürükleyin ya da seçin'}</span>
+          <span className="text-sm font-medium">{fileName ?? 'CSV Dosyasını Sürükleyin ya da Seçin'}</span>
           <span className="text-xs text-muted-foreground">
             Her satırda dönem ve kWh: <code className="rounded bg-muted px-1">2025-01;412</code> — en fazla son 12 ay kullanılır
           </span>
