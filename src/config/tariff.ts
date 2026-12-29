@@ -36,5 +36,11 @@ export const SKTT_FACTOR: Record<SubscriberType, number> = {
   sanayi: 1.0938,
 }
 
+/**
+ * Serbest tüketici limiti, yıllık kWh. Tedarikçi seçebilmek için aşılması gereken tüketim; SKTT limitinden ayrıdır.
+ * 24.12.2026 tarihli ve 15162 sayılı Kurul Kararı (Resmî Gazete 27.12.2026, 33473). 1 Ocak 2027'de yürürlüğe girer; 2026'da 500'dü.
+ */
+export const FREE_CONSUMER_LIMIT_KWH = 300
+
 /** Limitin bu oranına yaklaşan kullanıcıyı uyar. */
 export const WARNING_RATIO = 0.85

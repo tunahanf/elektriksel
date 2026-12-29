@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
+import { MotionConfig } from 'motion/react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Toaster } from '@/components/ui/sonner'
 import type { SubscriberType } from '@/config/tariff'
+import { readPrefill } from '@/lib/route'
 import { analyzeSource, sourceRows, type UsageSource } from '@/lib/usageSource'
 import { ProfileFields } from '@/components/app/ProfileFields'
 import { QuoteStep } from '@/components/app/QuoteStep'
@@ -11,19 +13,23 @@ import { UsageAnalysisView } from '@/components/app/UsageAnalysisView'
 import { UsageInput } from '@/components/app/UsageInput'
 
 export default function App() {
+  /** Tanıtım sayfasında yazılan tüketim, tekrar sorulmadan buraya gelir. */
+  const [prefill] = useState(() => readPrefill(window.location.hash))
   const [province, setProvince] = useState<string | null>(null)
-  const [subscriberType, setSubscriberType] = useState<SubscriberType>('mesken')
-  const [source, setSource] = useState<UsageSource>({ kind: 'none' })
+  const [subscriberType, setSubscriberType] = useState<SubscriberType>(prefill?.subscriberType ?? 'mesken')
+  const [source, setSource] = useState<UsageSource>(prefill ? { kind: 'annual', kwh: prefill.kwh } : { kind: 'none' })
 
   const rows = sourceRows(source)
   const analysis = useMemo(() => analyzeSource(source, subscriberType), [source, subscriberType])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <SiteHeader />
       <main className="mx-auto grid max-w-5xl gap-14 px-5 py-10">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Tedarikçimi Değiştirmeli Miyim?</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Tedarikçimi <span className="font-serif text-[1.15em] font-normal italic">Değiştirmeli Miyim?</span>
+          </h1>
           <p className="mt-3 max-w-prose text-muted-foreground">Yıllık tüketiminizi yazın, size en uygun yolu gerekçesiyle söyleyelim.</p>
         </div>
 
@@ -36,7 +42,7 @@ export default function App() {
                 onProvinceChange={setProvince}
                 onSubscriberTypeChange={setSubscriberType}
               />
-              <UsageInput onChange={setSource} onSubscriberTypeChange={setSubscriberType} />
+              <UsageInput initialAnnualKwh={prefill?.kwh} onChange={setSource} onSubscriberTypeChange={setSubscriberType} />
             </CardContent>
           </Card>
         </StepSection>
@@ -59,6 +65,6 @@ export default function App() {
         </p>
       </footer>
       <Toaster position="top-center" />
-    </>
+    </MotionConfig>
   )
 }

@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, XAxis, YAxis } from 
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
 import type { UsageRow } from '@/lib/usage'
 
-const compact = new Intl.NumberFormat('tr-TR', { notation: 'compact', maximumFractionDigits: 1 })
+const axisFormat = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 })
 
 const config = {
   kwh: { label: 'Tüketim (kWh)', color: 'var(--chart-1)' },
@@ -13,8 +13,8 @@ export function UsageChart({ rows, monthlyShare }: { rows: readonly UsageRow[]; 
     <ChartContainer config={config} className="aspect-auto h-64 w-full">
       <BarChart data={[...rows]} margin={{ top: 16, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={8} />
-        <YAxis tickLine={false} axisLine={false} width={56} tickFormatter={(v: number) => compact.format(v)} />
+        <XAxis dataKey="label" interval="equidistantPreserveStart" tickLine={false} axisLine={false} tickMargin={8} />
+        <YAxis tickLine={false} axisLine={false} width="auto" tickFormatter={(v: number) => axisFormat.format(v)} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
         <Bar dataKey="kwh" radius={[6, 6, 0, 0]} maxBarSize={40}>
           {rows.map((r, i) => (

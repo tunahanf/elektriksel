@@ -63,7 +63,7 @@ export function MarketPriceCard({ market, threshold }: MarketPriceCardProps) {
                 </linearGradient>
               </defs>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={6} fontSize={11} />
+              <XAxis dataKey="label" interval="equidistantPreserveStart" tickLine={false} axisLine={false} tickMargin={6} fontSize={11} />
               <YAxis tickLine={false} axisLine={false} width={32} fontSize={11} tickFormatter={(v: number) => v.toLocaleString('tr-TR')} />
               <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
               <Area dataKey="ptf" type="monotone" stroke="var(--color-ptf)" strokeWidth={2} fill="url(#ptf-fill)" />

@@ -1,3 +1,6 @@
+import { FREE_CONSUMER_LIMIT_KWH } from '@/config/tariff'
+import { formatKwh } from '@/lib/format'
+
 /** Kullanıcıya "i" butonuyla açıklanan terimler. Sade Türkçe, kısaltmasız. */
 export const GLOSSARY = {
   ptf: {
@@ -11,6 +14,10 @@ export const GLOSSARY = {
   threshold: {
     title: 'Geçiş Eşiği',
     body: 'Yıllık limite ulaşanların anlaşma yapmadan ödediği yaklaşık enerji bedeli. Limit konutlarda 3.000 kWh, işyeri ve fabrikalarda 15.000 kWh. Limit üstündeyseniz yalnızca bu bedelin altındaki bir teklif size kazandırır. Dağıtım bedeli tedarikçiye göre değişmediği için hesaba katılmaz.',
+  },
+  freeConsumer: {
+    title: 'Tedarikçi Seçme Hakkı',
+    body: `1 Ocak 2027'den itibaren 2026 ya da 2027 yılı tüketimi ${formatKwh(FREE_CONSUMER_LIMIT_KWH)} sınırını aşan herkes, lisanslı tedarikçiler arasından seçim yapabilir. Geçiş sırasında elektriğiniz kesilmez. Bu sınır, devlet destekli tarifenin yıllık limitinden ayrıdır: seçme hakkınızın olması, değiştirmenin kazançlı olduğu anlamına gelmez.`,
   },
   assumptions: {
     title: 'Bu Rakamlar Nasıl Hesaplandı?',

@@ -56,7 +56,7 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5">
-        <a href="#" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded-md bg-primary text-energy">
             <Zap className="size-4" strokeWidth={2.5} />
           </span>

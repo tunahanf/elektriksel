@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { BlurFade } from '@/components/ui/blur-fade'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -67,10 +68,10 @@ export function OfferCheck({ annualKwh, thresholdTlPerKwh, isOverLimit }: OfferC
             )}
             <div aria-live="polite">
               {result && text && (
-                <div className={cn('rounded-lg border px-4 py-3', result.kind === 'gain' && 'border-saving/40 bg-saving/5', result.kind === 'loss' && 'border-chart-4/40 bg-chart-4/5')}>
+                <BlurFade key={`${result.kind}-${price}`} className={cn('rounded-lg border px-4 py-3', result.kind === 'gain' && 'border-saving/40 bg-saving/5', result.kind === 'loss' && 'border-chart-4/40 bg-chart-4/5')}>
                   <p className="font-semibold">{text.title}</p>
                   <p className="mt-0.5 text-sm text-muted-foreground">{text.body} Piyasa fiyatı değiştikçe bu fark da değişir.</p>
-                </div>
+                </BlurFade>
               )}
             </div>
           </form>

@@ -24,7 +24,7 @@ export function ProfileFields({ province, subscriberType, onProvinceChange, onSu
           items={SUBSCRIBER_LABELS}
           onValueChange={(v) => v && onSubscriberTypeChange(v as SubscriberType)}
         >
-          <SelectTrigger id="subscriber-type" className="h-10 w-full">
+          <SelectTrigger id="subscriber-type" className="w-full data-[size=default]:h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

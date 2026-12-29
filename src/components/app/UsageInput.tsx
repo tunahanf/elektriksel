@@ -24,15 +24,16 @@ function toRows(labels: readonly string[], values: readonly string[]): UsageRow[
 }
 
 interface UsageInputProps {
+  initialAnnualKwh?: number
   onChange: (source: UsageSource) => void
   onSubscriberTypeChange: (type: SubscriberType) => void
 }
 
-export function UsageInput({ onChange, onSubscriberTypeChange }: UsageInputProps) {
+export function UsageInput({ initialAnnualKwh, onChange, onSubscriberTypeChange }: UsageInputProps) {
   const [labels, setLabels] = useState<readonly string[]>(MONTH_LABELS)
   const [values, setValues] = useState<readonly string[]>(EMPTY_VALUES)
   const [tab, setTab] = useState<string>('annual')
-  const [annualRaw, setAnnualRaw] = useState('')
+  const [annualRaw, setAnnualRaw] = useState(initialAnnualKwh === undefined ? '' : kwhFormat.format(initialAnnualKwh))
   const [fileName, setFileName] = useState<string | null>(null)
   const [dragging, setDragging] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)

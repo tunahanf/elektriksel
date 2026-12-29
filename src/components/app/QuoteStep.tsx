@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import type { SubscriberType } from '@/config/tariff'
+import { FREE_CONSUMER_LIMIT_KWH, type SubscriberType } from '@/config/tariff'
 import { findRegionByProvince } from '@/data/regions'
+import { canChooseSupplier } from '@/lib/eligibility'
+import { formatKwh } from '@/lib/format'
 import type { UsageAnalysis, UsageRow } from '@/lib/usage'
 import { QuoteRequestPanel } from './QuoteRequestPanel'
 
@@ -22,7 +24,11 @@ export function QuoteStep({ province, subscriberType, analysis, rows }: QuoteSte
   if (analysis.status !== 'over' && !openedAnyway) {
     return (
       <div className={`${BOX} grid justify-items-start gap-3`}>
-        <p>Yıllık limitin altında olduğunuz için şu an teklif almanıza gerek görünmüyor.</p>
+        <p>
+          {canChooseSupplier(analysis.annualKwh)
+            ? 'Yıllık limitin altında olduğunuz için şu an teklif almanıza gerek görünmüyor.'
+            : `Tedarikçi seçebilmek için yıllık tüketiminizin ${formatKwh(FREE_CONSUMER_LIMIT_KWH)} sınırını aşması gerekiyor. Tüketiminizin artmasını bekliyorsanız yine de teklif isteyebilirsiniz.`}
+        </p>
         <Button variant="outline" size="lg" className="h-10 px-4 text-foreground" onClick={() => setOpenedAnyway(true)}>
           Yine De Teklif E-postası Hazırla
         </Button>

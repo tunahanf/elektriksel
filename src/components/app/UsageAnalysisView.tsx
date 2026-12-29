@@ -24,8 +24,8 @@ export function UsageAnalysisView({ rows, analysis, subscriberType }: UsageAnaly
           <CardHeader className="flex flex-wrap items-center justify-between gap-2">
             <CardTitle className="text-base">Aylık Tüketim</CardTitle>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-energy" /> Limit payını aşan ay</span>
-              <span className="flex items-center gap-1.5"><span className="w-3 border-t-2 border-dashed border-chart-4" /> Aylık limit payı</span>
+              <span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-energy" /> Limit Payını Aşan Ay</span>
+              <span className="flex items-center gap-1.5"><span className="w-3 border-t-2 border-dashed border-chart-4" /> Aylık Limit Payı</span>
             </div>
           </CardHeader>
           <CardContent>
