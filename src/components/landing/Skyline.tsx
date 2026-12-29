@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 
 interface Building {
@@ -19,6 +20,15 @@ const NEAR: readonly Building[] = [
 ]
 const PYLONS = [60, 460, 980, 1380] as const
 const WIRE_TOP = 104
+/** Akımın izi: uçları aynı noktada, geriye doğru uzayıp sönen katmanlar. Uzunluklar telin yüzdesidir. */
+const TRAIL = [
+  { length: 9, width: 2, opacity: 0.25 },
+  { length: 5.5, width: 2.5, opacity: 0.4 },
+  { length: 3, width: 3, opacity: 0.7 },
+  { length: 1.4, width: 3.5, opacity: 1 },
+] as const
+/** İzin tamamı telin sonundan çıkana kadar ilerler. */
+const TRAVEL = 100 + TRAIL[0].length
 
 /** Pencerelerin yaklaşık üçte biri ışıklı; dizilim her çizimde aynıdır. */
 function litWindows({ x, w, h }: Building, seed: number) {
@@ -49,8 +59,15 @@ function Pylon({ x }: { x: number }) {
 /** Şehir ve enerji hattı. Işık, bölüm ekrana her girdiğinde tellerden bir kez geçer (5 saniyeden kısa); hareketi azaltma tercihinde gösterilmez. */
 export function Skyline() {
   const reduceMotion = useReducedMotion()
+  const blurId = useId()
   return (
     <svg viewBox="0 0 1440 320" aria-hidden="true" className="absolute bottom-0 left-0 h-auto w-full min-w-[1440px]">
+      <defs>
+        {/* Teller yatay uzandığı için bulanıklık da yatay: hareket yönünde yumuşar, tel kalınlığında kalır. */}
+        <filter id={blurId} filterUnits="userSpaceOnUse" x="0" y={WIRE_TOP - 12} width="1440" height="76">
+          <feGaussianBlur stdDeviation="5 0.9" />
+        </filter>
+      </defs>
       {FAR.map((b) => (
         <rect key={b.x} x={b.x} y={BASE - b.h} width={b.w} height={b.h} fill="oklch(0.5 0.08 255)" opacity="0.55" />
       ))}
@@ -67,18 +84,23 @@ export function Skyline() {
         <g key={offset} fill="none">
           <path d={wirePath(offset)} strokeWidth="1.5" className="stroke-primary" />
           {!reduceMotion && (
-            <motion.path
-              d={wirePath(offset)}
-              pathLength="100"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="2 98"
-              data-wire
-              className="stroke-energy"
-              initial={{ strokeDashoffset: 100 }}
-              whileInView={{ strokeDashoffset: 0 }}
-              transition={{ duration: 3.8, delay: i * 1.1, ease: 'linear' }}
-            />
+            <g filter={`url(#${blurId})`} className="stroke-energy">
+              {TRAIL.map(({ length, width, opacity }) => (
+                <motion.path
+                  key={length}
+                  d={wirePath(offset)}
+                  pathLength="100"
+                  strokeWidth={width}
+                  strokeLinecap="round"
+                  strokeDasharray={`${length} 200`}
+                  opacity={opacity}
+                  data-wire
+                  initial={{ strokeDashoffset: length }}
+                  whileInView={{ strokeDashoffset: length - TRAVEL }}
+                  transition={{ duration: 3.8, delay: i * 1.1, ease: 'linear' }}
+                />
+              ))}
+            </g>
           )}
         </g>
       ))}
