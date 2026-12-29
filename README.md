@@ -25,12 +25,12 @@ npm run build
 | `src/lib/route.ts` | Adrese göre sayfa seçimi, tanıtımdan hesaplamaya değer taşıma (testli) |
 | `src/components/landing/*` | Tanıtım sayfası (`/`) |
 | `src/components/app/*` | Hesaplama sayfası bileşenleri (`/hesapla`) |
-| `src/components/ui/*` | shadcn/ui ve Magic UI (`marquee`, `border-beam`, `animated-list`, `text-reveal`, `blur-fade`, `number-ticker`, `bento-grid`, `interactive-hover-button`, `animated-beam`, `typing-animation`, `scroll-progress`, `dot-pattern`) |
+| `src/components/ui/*` | shadcn/ui ve Magic UI (`marquee`, `border-beam`, `animated-list`, `text-reveal`, `blur-fade`, `number-ticker`, `bento-grid`, `interactive-hover-button`, `line-shadow-text`, `animated-beam`, `typing-animation`, `scroll-progress`, `dot-pattern`) |
 | `src/components/{CountUp,BlurText,BorderGlow,CardSwap}.tsx` | React Bits |
 
 ## Yayınlama
 
-Tek sayfalık uygulamadır: sunucu, `/hesapla` dahil tüm adreslerde `index.html` döndürmelidir.
+Tek sayfalık uygulamadır: sunucu, `/hesapla` adresinde de `index.html` döndürmelidir. Vercel için bu ayar `vercel.json` dosyasındadır.
 
 ## Bilinen eksikler
 
