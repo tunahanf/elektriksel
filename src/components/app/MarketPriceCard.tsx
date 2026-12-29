@@ -1,10 +1,11 @@
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart'
+import { ChartContainer, ChartTooltip, type ChartConfig } from '@/components/ui/chart'
 import { formatUnitPrice } from '@/lib/format'
 import type { MarketSnapshot } from '@/lib/pricing'
 import type { GlossaryKey } from '@/data/glossary'
+import { ChartHoverCard } from './ChartHoverCard'
 import { InfoTip } from './InfoTip'
 
 const config = {
@@ -65,7 +66,14 @@ export function MarketPriceCard({ market, threshold }: MarketPriceCardProps) {
               <CartesianGrid vertical={false} />
               <XAxis dataKey="label" interval="equidistantPreserveStart" tickLine={false} axisLine={false} tickMargin={6} fontSize={11} />
               <YAxis tickLine={false} axisLine={false} width={32} fontSize={11} tickFormatter={(v: number) => v.toLocaleString('tr-TR')} />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+              <ChartTooltip
+                cursor={false}
+                content={({ active, payload }) => {
+                  const point = payload?.[0]?.payload as (typeof data)[number] | undefined
+                  if (!active || !point) return null
+                  return <ChartHoverCard title={point.label} value={formatUnitPrice(point.ptf)} />
+                }}
+              />
               <Area dataKey="ptf" type="monotone" stroke="var(--color-ptf)" strokeWidth={2} fill="url(#ptf-fill)" />
             </AreaChart>
           </ChartContainer>
