@@ -1,3 +1,4 @@
+import { SignatureLink } from '@/components/SignatureLink'
 import { DotPattern } from '@/components/ui/dot-pattern'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { TextReveal } from '@/components/ui/text-reveal'
@@ -29,9 +30,12 @@ export function LandingPage() {
       </main>
       {/* Zemin rengi, üstteki binaların rengiyle aynıdır; şehir kesilmeden sayfa altına bağlanır. */}
       <footer className="bg-[oklch(0.36_0.08_258)] text-white/80">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-10 gap-y-3 px-5 py-10 text-sm">
-          <p className="max-w-md">Elektriksel bir tedarikçi değildir. Teklif e-postanızı hazırlar, göndermeyi siz yaparsınız.</p>
-          <p>Fiyat Verisi: EPİAŞ Şeffaflık Platformu</p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-10 gap-y-3 px-5 py-10 text-sm">
+          <p className="max-w-md text-white/60">Elektriksel bir tedarikçi değildir. Teklif e-postanızı hazırlar, göndermeyi siz yaparsınız.</p>
+          <div className="flex items-center gap-6">
+            <p className="text-white/60">Fiyat Verisi: EPİAŞ Şeffaflık Platformu</p>
+            <SignatureLink />
+          </div>
         </div>
       </footer>
     </>

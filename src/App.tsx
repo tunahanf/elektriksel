@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { SignatureLink } from '@/components/SignatureLink'
 import { Card, CardContent } from '@/components/ui/card'
 import { Toaster } from '@/components/ui/sonner'
 import type { SubscriberType } from '@/config/tariff'
@@ -59,9 +60,10 @@ export default function App() {
         </StepSection>
       </main>
       <footer className="border-t">
-        <p className="mx-auto max-w-5xl px-5 py-6 text-xs text-muted-foreground">
-          Elektriksel bir tedarikçi değildir. Teklif e-postanızı hazırlar, göndermeyi siz yaparsınız.
-        </p>
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-5 py-6 text-xs text-muted-foreground">
+          <p className="text-muted-foreground/80">Elektriksel bir tedarikçi değildir. Teklif e-postanızı hazırlar, göndermeyi siz yaparsınız.</p>
+          <SignatureLink />
+        </div>
       </footer>
       <Toaster position="top-center" />
     </>
