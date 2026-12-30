@@ -15,11 +15,13 @@ npm run build
 
 | Yol | İçerik |
 |-----|--------|
-| `src/config/tariff.ts` | 2027 limitleri ve katsayılar (kaynaklar dosyada) — **her yıl güncellenmeli** |
+| `src/config/tariff.ts` | 2027 limitleri, limit yılı ve katsayılar (kaynaklar dosyada) — **her yıl güncellenmeli** |
 | `src/data/regions.ts` | 7 coğrafi bölge ve 81 il |
 | `src/data/suppliers.ts` | Bölgesel tedarikçi listesi — **taslak, `verified: false`** |
 | `src/lib/usage.ts` | CSV okuma + yıllık analiz (testli) |
 | `src/lib/decision.ts` | "Değiştirmeli Miyim?" karar kuralları (testli) |
+| `src/lib/offers.ts` | Tekliflerin okunması ve mevcut tarifeyle sıralanması (testli) |
+| `src/lib/limitTracker.ts` | Takvim yılı içinde limite ulaşma tahmini (testli) |
 | `src/lib/usageSource.ts` | Aylık döküm ya da yıllık toplam girişi (testli) |
 | `src/lib/quote.ts` | Form doğrulama (zod) ve talep kaydı |
 | `src/lib/route.ts` | Adrese göre sayfa seçimi, tanıtımdan hesaplamaya değer taşıma (testli) |
@@ -27,6 +29,7 @@ npm run build
 | `src/components/app/*` | Hesaplama sayfası bileşenleri (`/hesapla`) |
 | `src/components/ui/*` | shadcn/ui ve Magic UI (`marquee`, `border-beam`, `animated-list`, `text-reveal`, `blur-fade`, `number-ticker`, `bento-grid`, `interactive-hover-button`, `line-shadow-text`, `animated-beam`, `typing-animation`, `scroll-progress`, `dot-pattern`) |
 | `src/components/{CountUp,BlurText,BorderGlow,CardSwap}.tsx` | React Bits |
+| `src/components/ui/faq.tsx` | [Rare UI](https://rareui.com) (lisans: `licenses/rare-ui.txt`) |
 
 ## Yayınlama
 
